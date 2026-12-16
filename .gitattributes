@@ -1,0 +1,3 @@
+* text=auto
+*.expected text eol=lf
+*.csv text eol=lf
