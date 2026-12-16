@@ -38,6 +38,11 @@ add_executable(fuzz_test tests/fuzz_test.cpp)
 target_link_libraries(fuzz_test PRIVATE orderbook)
 target_include_directories(fuzz_test PRIVATE ref)
 
+add_executable(scenarios_test tests/scenarios_test.cpp)
+target_link_libraries(scenarios_test PRIVATE orderbook)
+target_include_directories(scenarios_test PRIVATE ref)
+
 enable_testing()
 add_test(NAME unit_tests COMMAND unit_tests)
 add_test(NAME fuzz_test COMMAND fuzz_test)
+add_test(NAME scenarios_test COMMAND scenarios_test)
