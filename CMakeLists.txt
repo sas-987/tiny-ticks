@@ -42,7 +42,19 @@ add_executable(scenarios_test tests/scenarios_test.cpp)
 target_link_libraries(scenarios_test PRIVATE orderbook)
 target_include_directories(scenarios_test PRIVATE ref)
 
+add_executable(ob_cli src/main.cpp)
+target_link_libraries(ob_cli PRIVATE orderbook)
+
 enable_testing()
 add_test(NAME unit_tests COMMAND unit_tests)
 add_test(NAME fuzz_test COMMAND fuzz_test)
 add_test(NAME scenarios_test COMMAND scenarios_test)
+
+foreach(N RANGE 1 14)
+  add_test(NAME golden_s${N}
+    COMMAND ${CMAKE_COMMAND}
+      -DCLI=$<TARGET_FILE:ob_cli>
+      -DIN=${CMAKE_SOURCE_DIR}/tests/golden/s${N}.csv
+      -DEXPECTED=${CMAKE_SOURCE_DIR}/tests/golden/s${N}.expected
+      -P ${CMAKE_SOURCE_DIR}/tests/run_golden.cmake)
+endforeach()

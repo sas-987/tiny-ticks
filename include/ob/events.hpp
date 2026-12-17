@@ -36,6 +36,7 @@ struct Canceled {
     OrderId id{0};
     Qty remaining{0};
     SeqNo seq{0};
+    CancelReason reason{CancelReason::User};
 
     bool operator==(const Canceled&) const = default;
 };

@@ -1,0 +1,8 @@
+op,id,account,side,type,tif,price,qty
+add,1,42,S,limit,GTC,100,4
+add,2,99,S,limit,GTC,100,5
+add,1,1,B,limit,GTC,99,1
+add,9,1,B,limit,GTC,0,1
+add,10,1,B,limit,GTC,99,0
+add,3,99,B,limit,FOK,100,8
+add,4,99,B,limit,GTC,100,10

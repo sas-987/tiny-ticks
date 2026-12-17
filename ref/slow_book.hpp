@@ -100,7 +100,7 @@ public:
                     asks_[price].push_back(resting);
                 }
             } else {
-                emit(Canceled{id, res.remaining, next_seq_++});
+                emit(Canceled{id, res.remaining, next_seq_++, CancelReason::IocRemainder});
             }
         }
     }
@@ -133,7 +133,7 @@ public:
         }
 
         if (res.remaining > 0) {
-            emit(Canceled{id, res.remaining, next_seq_++});
+            emit(Canceled{id, res.remaining, next_seq_++, CancelReason::MarketRemainder});
         }
     }
 
@@ -141,13 +141,13 @@ public:
         if (auto* ord = find_and_erase_in(bids_, id, false)) {
             const Qty rem = ord->remaining;
             find_and_erase_in(bids_, id, true);
-            emit(Canceled{id, rem, next_seq_++});
+            emit(Canceled{id, rem, next_seq_++, CancelReason::User});
             return;
         }
         if (auto* ord = find_and_erase_in(asks_, id, false)) {
             const Qty rem = ord->remaining;
             find_and_erase_in(asks_, id, true);
-            emit(Canceled{id, rem, next_seq_++});
+            emit(Canceled{id, rem, next_seq_++, CancelReason::User});
             return;
         }
         emit(Rejected{id, RejectReason::OrderNotFound, next_seq_++});
@@ -375,7 +375,7 @@ private:
             while (result.remaining > 0 && !q.empty()) {
                 Order& maker = q.front();
                 if (taker_account != 0 && maker.account_id == taker_account) {
-                    emit(Canceled{taker_id, result.remaining, next_seq_++});
+                    emit(Canceled{taker_id, result.remaining, next_seq_++, CancelReason::Stp});
                     result.stp_canceled = true;
                     return result;
                 }

@@ -202,7 +202,7 @@ void scenario_06_market_order_remainder() {
             ob::Accepted{1, 1},
             ob::Accepted{2, 2},
             ob::Trade{1, 2, 100, 3, 3},
-            ob::Canceled{2, 2, 4},
+            ob::Canceled{2, 2, 4, ob::CancelReason::MarketRemainder},
         },
         ExpectedState{
             .best_bid = std::nullopt,
@@ -222,7 +222,7 @@ void scenario_07_cancel_resting_and_unknown() {
         },
         {
             ob::Accepted{1, 1},
-            ob::Canceled{1, 5, 2},
+            ob::Canceled{1, 5, 2, ob::CancelReason::User},
             ob::Rejected{999, ob::RejectReason::OrderNotFound, 3},
         },
         ExpectedState{
@@ -326,7 +326,7 @@ void scenario_11_ioc_partial_and_cancel() {
             ob::Accepted{2, 2},
             ob::Accepted{3, 3},
             ob::Trade{1, 3, 100, 4, 4},
-            ob::Canceled{3, 6, 5},
+            ob::Canceled{3, 6, 5, ob::CancelReason::IocRemainder},
         },
         ExpectedState{
             .best_bid = std::nullopt,
@@ -412,7 +412,7 @@ void scenario_14_stp_fok_and_rejects() {
             ob::Rejected{3, ob::RejectReason::FokUnfillable, 6},
             ob::Accepted{4, 7},
             ob::Trade{1, 4, 100, 4, 8},
-            ob::Canceled{4, 6, 9},
+            ob::Canceled{4, 6, 9, ob::CancelReason::Stp},
         },
         ExpectedState{
             .best_bid = std::nullopt,

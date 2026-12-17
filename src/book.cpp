@@ -118,7 +118,7 @@ OrderBook::MatchResult OrderBook::match_book(
             Order& maker = maker_node->order;
 
             if (taker_account != 0 && maker.account_id == taker_account) {
-                emit(Canceled{taker_id, result.remaining, next_seq_++});
+                emit(Canceled{taker_id, result.remaining, next_seq_++, CancelReason::Stp});
                 result.stp_canceled = true;
                 return result;
             }
@@ -256,7 +256,7 @@ void OrderBook::add_limit(
                 .seq = accept_seq,
             });
         } else {
-            emit(Canceled{id, res.remaining, next_seq_++});
+            emit(Canceled{id, res.remaining, next_seq_++, CancelReason::IocRemainder});
         }
     }
 }
@@ -289,7 +289,7 @@ void OrderBook::add_market(
     }
 
     if (res.remaining > 0) {
-        emit(Canceled{id, res.remaining, next_seq_++});
+        emit(Canceled{id, res.remaining, next_seq_++, CancelReason::MarketRemainder});
     }
 }
 
@@ -303,7 +303,7 @@ void OrderBook::cancel(OrderId id) {
     OrderNode* node = it->second;
     const Qty rem = node->order.remaining;
     remove_resting_node(node);
-    emit(Canceled{id, rem, next_seq_++});
+    emit(Canceled{id, rem, next_seq_++, CancelReason::User});
 }
 
 void OrderBook::modify(OrderId id, Price new_price, Qty new_qty) {

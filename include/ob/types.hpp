@@ -33,6 +33,13 @@ enum class RejectReason : std::uint8_t {
     PostOnlyWouldCross,
 };
 
+enum class CancelReason : std::uint8_t {
+    User,
+    IocRemainder,
+    MarketRemainder,
+    Stp,
+};
+
 struct LevelSummary {
     Price price{0};
     Qty total_qty{0};
